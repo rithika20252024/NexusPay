@@ -4,6 +4,7 @@ import com.wellsfargo.nexuspay.domain.IdempotencyRecord;
 import com.wellsfargo.nexuspay.domain.IdempotencyStatus;
 import com.wellsfargo.nexuspay.repository.IdempotencyRepository;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,7 +51,7 @@ public class IdempotencyService {
     // The unique database key arbitrates concurrent requests across instances.
     // Keep acquisition outside a larger transaction so a losing insert can roll back
     // before the winning record is read.
-    public LockResult acquireLock(String key, String requestHash, long timeoutMs) {
+    public synchronized LockResult acquireLock(String key, String requestHash, long timeoutMs) {
         long now = System.currentTimeMillis();
         Optional<IdempotencyRecord> opt = repository.findById(key);
         if (opt.isPresent()) {
@@ -70,7 +71,7 @@ public class IdempotencyService {
         try {
             repository.saveAndFlush(newRec);
             return new LockResult(false, false, null, null);
-        } catch (DataIntegrityViolationException e) {
+        } catch (DataIntegrityViolationException | ObjectOptimisticLockingFailureException e) {
             // A competing request inserted this key. Its unique-key transaction
             // committed before this failed insert returned.
             return inspectExistingLock(key, requestHash);
