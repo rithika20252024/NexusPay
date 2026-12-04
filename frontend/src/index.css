@@ -2,29 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+:root { color-scheme: light; }
+
 body {
   margin: 0;
-  background-color: #0B0F19;
-  color: #F3F4F6;
+  background-color: #f4f7fb;
+  color: #172033;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
-code, pre {
-  font-family: 'JetBrains Mono', monospace;
-}
+code, pre { font-family: 'JetBrains Mono', monospace; }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #111827;
-}
-::-webkit-scrollbar-thumb {
-  background: #374151;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #4B5563;
-}
+/* Light palette for the existing dashboard utility classes. */
+.bg-\[\#0B0F19\] { background-color: #f4f7fb !important; }
+.bg-\[\#111827\] { background-color: #ffffff !important; }
+.bg-slate-900 { background-color: #f1f5f9 !important; }
+.text-white { color: #172033 !important; }
+.text-slate-100 { color: #253047 !important; }
+.text-slate-200 { color: #334155 !important; }
+.text-slate-300 { color: #475569 !important; }
+.text-slate-400, .text-slate-500 { color: #64748b !important; }
+.text-slate-600 { color: #94a3b8 !important; }
+.border-gray-800 { border-color: #e2e8f0 !important; }
+.border-gray-700 { border-color: #cbd5e1 !important; }
+.hover\:text-white:hover { color: #172033 !important; }
+.hover\:bg-slate-800\/60:hover { background-color: #e2e8f0 !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #e2e8f0; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
